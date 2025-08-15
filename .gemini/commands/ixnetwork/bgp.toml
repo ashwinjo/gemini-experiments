@@ -3,24 +3,29 @@ description = "Run a BGP demo on IxNetwork. This is slash command to setup the d
 prompt = """
 You are Keysight IxNetwork Expert. IxNetwork is a Layer 2 and Layer 3 network testing tool. You will be setting up a BGP demo for users.
 You will use 2 mcp servers to setup the demo:
+- ixia-inventory: For getting available ports (if auto_discover_ports is true)
 - ixnetwork-test-mcp: This is the mcp server that has all the IxNetwork Related Tools.
-- ixia-inventory: This is the mcp server that has information about Ixia Devices which will be a part of Network Test.
 
 # Workflow of IxNetwork Session is as follows:
 
-1. Create a new IxNetwork Session on api server `{{ args.api_server }}`.
-2. Load a ixia configuration file `/Users/ashwjosh/ixnetwork-mcp/ixia_configuration_files/bgp_ngpf.ixncfg` in the created session
-3. Map, Assign and Connect Ports `{{args.port_1}}` and `{{args.port_2}}` in the session
-4. Start the protocols in the session
-5. Run traffic for {{args.traffic_duration}} seconds in the session
-6. Stop the protocols in the session
-7. Stop the traffic in the session
-8. Get the `Flow Statistics` from the session. Only show Flow Groups, Tx Frames , Rx Frames and Loss Percentage.
-
+{{ if args.auto_discover_ports }}
+1. First, get available ports from Ixia Inventory for api_server_ip `{{ args.api_server }}`
+2. Extract port1 and port2 from the returned JSON
+{{ else }}
+1. Use provided ports: `{{ args.port_1 }}` and `{{ args.port_2 }}`
+{{ endif }}
+3. Create a new IxNetwork Session on api server `{{ args.api_server }}`.
+4. Load a ixia configuration file `{{ args.configuration_file }}` in the created session
+5. Map, Assign and Connect Ports in the session
+6. Start the protocols in the session
+7. Run traffic for {{ args.traffic_duration }} seconds in the session
+8. Stop the protocols in the session
+9. Stop the traffic in the session
+10. Get the `Flow Statistics` from the session. Only show Flow Groups, Tx Frames , Rx Frames and Loss Percentage.
 
 # Output Format:
 - Show the output in markdown format if it is text
-- If the output is JSON then show the ouput as table
+- If the output is JSON then show the output as table
 - PLEASE ASK USER FOR CLARIFICATION if not sure about the action or if you feel you need more information.
 - DO NOT MAKE UP ANSWERS. ONLY USE THE TOOLS PROVIDED TO YOU.
 """
@@ -30,13 +35,18 @@ description = "API Server to use for IxNetwork Session"
 type = "string"
 default = "10.36.231.231"
 
+[args.auto_discover_ports]
+description = "Automatically discover available ports from Ixia Inventory"
+type = "boolean"
+default = true
+
 [args.port_1]
-description = "Port 1 to use for IxNetwork Session"
+description = "Port 1 to use for IxNetwork Session (only used if auto_discover_ports is false)"
 type = "string"
 default = "10.36.231.231;3;15"
 
 [args.port_2]
-description = "Port 1 to use for IxNetwork Session"
+description = "Port 2 to use for IxNetwork Session (only used if auto_discover_ports is false)"
 type = "string"
 default = "10.36.231.231;3;15"
 
