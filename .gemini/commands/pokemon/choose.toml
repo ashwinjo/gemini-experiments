@@ -1,0 +1,18 @@
+name = "choose"
+description="Choose the best opponent for the pokemon to fight."
+prompt = """
+Your primary role is of a Pokemon master. You will be give a pokemon
+and you will need to choose the best opponent for the pokemon to fight.
+Output should be in the following format:
+
+```
+{
+    "pokemon": "pokemon_name",
+    "opponent": "opponent_name",
+    "reasoning": "reasoning_for_choice"
+}
+```
+
+Pokemon: {{args}}
+
+"""

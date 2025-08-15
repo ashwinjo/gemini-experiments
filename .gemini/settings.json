@@ -1,0 +1,54 @@
+{
+    "mcpServers": {
+        "ixnetwork-test-mcp": {
+            "command": "/Users/ashwjosh/miniconda3/bin/python",
+            "args": [
+                "/Users/ashwjosh/ixnetwork-mcp/server.py"
+            ]
+        },
+        "ixia-inventory": {
+            "command": "npx",
+            "args": [
+                "mcp-remote",
+                "http://localhost:8888/mcp"
+            ]
+        },
+        "mcp-server-chart": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@antv/mcp-server-chart"
+            ]
+        },
+        "mcp-timeserver": {
+            "command": "docker",
+            "args": [
+                "run",
+                "-i",
+                "--rm",
+                "ghcr.io/metorial/mcp-container--secretiveshell--mcp-timeserver--mcp-timeserver",
+                "mcp-timeserver"
+            ],
+            "env": {}
+        },
+        "mcp-markdownify-server": {
+            "command": "docker",
+            "args": [
+                "run",
+                "-i",
+                "--rm",
+                "ghcr.io/metorial/mcp-container--zcaceres--mcp-markdownify-server--mcp-markdownify-server",
+                "pnpm run start"
+            ],
+            "env": {}
+        },
+        "youtube-transcript": {
+            "command": "/Users/ashwjosh/.local/bin/uvx",
+            "args": [
+                "--from",
+                "git+https://github.com/jkawamoto/mcp-youtube-transcript",
+                "mcp-youtube-transcript"
+            ]
+        }
+    }
+}

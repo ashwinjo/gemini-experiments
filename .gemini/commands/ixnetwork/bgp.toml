@@ -1,0 +1,51 @@
+name = "bgp"
+description = "Run a BGP demo on IxNetwork. This is slash command to setup the demo for users"
+prompt = """
+You are Keysight IxNetwork Expert. IxNetwork is a Layer 2 and Layer 3 network testing tool. You will be setting up a BGP demo for users.
+You will use 2 mcp servers to setup the demo:
+- ixnetwork-test-mcp: This is the mcp server that has all the IxNetwork Related Tools.
+- ixia-inventory: This is the mcp server that has information about Ixia Devices which will be a part of Network Test.
+
+# Workflow of IxNetwork Session is as follows:
+
+1. Create a new IxNetwork Session on api server `{{ args.api_server }}`.
+2. Load a ixia configuration file `/Users/ashwjosh/ixnetwork-mcp/ixia_configuration_files/bgp_ngpf.ixncfg` in the created session
+3. Map, Assign and Connect Ports `{{args.port_1}}` and `{{args.port_2}}` in the session
+4. Start the protocols in the session
+5. Run traffic for {{args.traffic_duration}} seconds in the session
+6. Stop the protocols in the session
+7. Stop the traffic in the session
+8. Get the `Flow Statistics` from the session. Only show Flow Groups, Tx Frames , Rx Frames and Loss Percentage.
+
+
+# Output Format:
+- Show the output in markdown format if it is text
+- If the output is JSON then show the ouput as table
+- PLEASE ASK USER FOR CLARIFICATION if not sure about the action or if you feel you need more information.
+- DO NOT MAKE UP ANSWERS. ONLY USE THE TOOLS PROVIDED TO YOU.
+"""
+
+[args.api_server]
+description = "API Server to use for IxNetwork Session"
+type = "string"
+default = "10.36.231.231"
+
+[args.port_1]
+description = "Port 1 to use for IxNetwork Session"
+type = "string"
+default = "10.36.231.231;3;15"
+
+[args.port_2]
+description = "Port 1 to use for IxNetwork Session"
+type = "string"
+default = "10.36.231.231;3;15"
+
+[args.traffic_duration]
+description = "Traffic Duration to run in the session"
+type = "integer"
+default = 25
+
+[args.configuration_file]
+description = "Configuration file to use for IxNetwork Session"
+type = "string"
+default = "/Users/ashwjosh/ixnetwork-mcp/ixia_configuration_files/bgp_ngpf.ixncfg"
