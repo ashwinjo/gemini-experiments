@@ -6,6 +6,14 @@
                 "/Users/ashwjosh/ixnetwork-mcp/server.py"
             ]
         },
+        "MCP_DOCKER": {
+            "command": "/usr/local/bin/docker",
+            "args": [
+                "mcp",
+                "gateway",
+                "run"
+            ]
+        },
         "ixia-inventory": {
             "command": "npx",
             "args": [
@@ -42,6 +50,16 @@
             ],
             "env": {}
         },
+        "zapier": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://mcp.zapier.com/api/mcp/s/ZDkwZTIwYzktZDQ3Yi00NWI4LTgzNGItOGQ4YzIxMzYwYzQ5OjNkZjAzNzUzLWU2ODQtNGQ2Ny1hMmExLWIzNDIzZmVlYzkxZQ==/mcp",
+        "--transport",
+        "http-only"
+      ],
+      "trust": true
+    },
         "youtube-transcript": {
             "command": "/Users/ashwjosh/.local/bin/uvx",
             "args": [
