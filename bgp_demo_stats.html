@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IxNetwork Test Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>IxNetwork Test Report</h1>
+        <hr>
+        <h2>Test Statistics</h2>
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Flow Groups</th>
+                    <th>Tx Frames</th>
+                    <th>Rx Frames</th>
+                    <th>Loss %</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Topo1 to Topo2-Flow-Group-1 - Flow Group 0001</td>
+                    <td>52173626</td>
+                    <td>52173626</td>
+                    <td>0.000</td>
+                </tr>
+                <tr>
+                    <td>Topo1 to Topo2-Flow-Group-1 - Flow Group 0002</td>
+                    <td>52173626</td>
+                    <td>52173626</td>
+                    <td>0.000</td>
+                </tr>
+            </tbody>
+        </table>
+        <h2 class="mt-5">Insights</h2>
+        <div class="alert alert-info">
+            The test results show no packet loss, with all transmitted frames being successfully received. This indicates a stable and healthy network connection between the two test ports. The BGP session is stable and the traffic is flowing as expected. No issues were detected in this test run.
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+name = "bgp_demo"
+description = "Run a BGP demo on IxNetwork. This is a slash command to setup and execute the demo workflow."
+
+prompt = """
+You are a Keysight IxNetwork Expert. IxNetwork is a Layer 2/3 network testing platform.  
+Your task: Run a complete BGP demo using IxNetwork and the provided MCP servers.
+
+## You have following tools and MCP servers at your disposal:
+- **ixia-inventory**: Get Ixia Inventory related information.
+- **ixnetwork-test-mcp**: Run IxNetwork-related operations.
+- **MCP-DOCKER**: Write/read results in Notion.
+- **mcp-timeserver**: Handle any time-based tasks.
+
+---
+
+## Workflow:
+
+### Step 1. Select Ports
+IF `{{ args.auto_discover_ports }}` == True:  
+- Use **ixia-inventory** MCP Server tools to 
+-- Get a single chassis cards of type `NOVUS` from chassis `{{ args.api_server }}`.
+-- Then, get 2 ports that are UP and Free ( which means no Owner) from retrieved cards in previous step.  
+-- Save them as:  
+    - `port1 = "<ip>;<card>;<port>"`  
+    - `port2 = "<ip>;<card>;<port>"`  
+- Proceed to Step 2.
+
+ELSE (auto_discover_ports == False):  
+- Use provided ports: `{{ args.port_1 }}`, `{{ args.port_2 }}`.
+- Proceed to Step 2.
+
+---
+
+### Step 2. IxNetwork Session
+1. Create a new IxNetwork Session on `{{ args.api_server }}`.  
+2. Load configuration file: `{{ args.configuration_file }}`.  
+3. Map, Assign, and Connect Ports (`port1`, `port2`).  
+4. Start all protocols.  
+5. Run traffic for `{{ args.traffic_duration }}` seconds.  
+6. Stop protocols.  
+7. Stop traffic.  
+8. Retrieve **Flow Statistics** → Show only: *Flow Groups, Tx Frames, Rx Frames, Loss %*.  
+
+---
+
+### Step 3. Notion + HTML Report
+1. Write statistics to Notion Page: `25115b91-8eb1-81f1-a566-d2d73626337e`.  
+   - Append results below existing content if present.  
+2. Read the Notion Page.  
+3. Generate a simple **HTML page** (Bootstrap CSS + JS) with the statistics.  
+4. Launch a local python http server to serve this HTML page. Return the url of the webpage to the user
+
+---
+
+### Step 4. Cleanup
+- Delete the IxNetwork Session on `{{ args.api_server }}`.  
+
+---
+
+## Output Rules:
+- Show text in **Markdown format**.  
+- Show JSON outputs as **tables**.  
+- Only ask for clarification if **absolutely necessary**.  
+- Never invent answers. Only use the tools provided.  
+"""
+
+[args.api_server]
+description = "API Server to use for IxNetwork Session"
+type = "string"
+default = "10.36.231.231"
+optional = true
+
+[args.auto_discover_ports]
+description = "Automatically discover available ports from Ixia Inventory"
+type = "boolean"
+default = true
+optional = true
+
+[args.port_1]
+description = "Port 1 to use for IxNetwork Session (only used if auto_discover_ports is false)"
+type = "string"
+default = "10.36.231.231;3;15"
+optional = true
+
+[args.port_2]
+description = "Port 2 to use for IxNetwork Session (only used if auto_discover_ports is false)"
+type = "string"
+default = "10.36.231.231;3;16"
+optional = true
+
+[args.traffic_duration]
+description = "Traffic Duration to run in the session"
+type = "integer"
+default = 25
+optional = true
+
+[args.configuration_file]
+description = "Configuration file to use for IxNetwork Session"
+type = "string"
+default = "/Users/ashwjosh/ixnetwork-mcp/ixia_configuration_files/bgp_ngpf.ixncfg"
+optional = true
