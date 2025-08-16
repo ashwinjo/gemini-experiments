@@ -8,12 +8,23 @@ You will use 2 mcp servers to setup the demo:
 
 # Workflow of IxNetwork Session is as follows:
 
-{{ if args.auto_discover_ports }}
-1. First, get available ports from Ixia Inventory for api_server_ip `{{ args.api_server }}`
+IF `{{ args.auto_discover_ports }}` is true get me for the given api_server_ip for api_server_ip `{{ args.api_server }}`
+- 2 ports which are  
+- Free  ( which means no Owner) 
+- UP 
+- Card Type NOVUS 
+
+# Output Format for ixia-inventory:
+{
+  "api_ip": "<ip>",
+  "port1": "<ip>;<card>;<port>",
+  "port2": "<ip>;<card>;<port>"
+} 
 2. Extract port1 and port2 from the returned JSON
-{{ else }}
+ELSE `{{ args.auto_discover_ports }}` is false
 1. Use provided ports: `{{ args.port_1 }}` and `{{ args.port_2 }}`
-{{ endif }}
+
+THEN continue with:
 3. Create a new IxNetwork Session on api server `{{ args.api_server }}`.
 4. Load a ixia configuration file `{{ args.configuration_file }}` in the created session
 5. Map, Assign and Connect Ports in the session
@@ -34,28 +45,34 @@ You will use 2 mcp servers to setup the demo:
 description = "API Server to use for IxNetwork Session"
 type = "string"
 default = "10.36.231.231"
+optional = true
 
 [args.auto_discover_ports]
 description = "Automatically discover available ports from Ixia Inventory"
 type = "boolean"
 default = true
+optional = true
 
 [args.port_1]
 description = "Port 1 to use for IxNetwork Session (only used if auto_discover_ports is false)"
 type = "string"
 default = "10.36.231.231;3;15"
+optional = true
 
 [args.port_2]
 description = "Port 2 to use for IxNetwork Session (only used if auto_discover_ports is false)"
 type = "string"
-default = "10.36.231.231;3;15"
+default = "10.36.231.231;3;16"
+optional = true
 
 [args.traffic_duration]
 description = "Traffic Duration to run in the session"
 type = "integer"
 default = 25
+optional = true
 
 [args.configuration_file]
 description = "Configuration file to use for IxNetwork Session"
 type = "string"
 default = "/Users/ashwjosh/ixnetwork-mcp/ixia_configuration_files/bgp_ngpf.ixncfg"
+optional = true
